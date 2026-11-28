@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- build: Update the vendored Lua modules to 2.14.0.
+
 ## 0.1.2 (2026-11-16)
 
 ### Documentation
