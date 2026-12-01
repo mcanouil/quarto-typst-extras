@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0 (2026-12-01)
+
 - feat: Check the attributes of every Div and Span against the extension schema.
 
 ## 0.1.3 (2026-11-28)
