@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat: Check the attributes of every Div and Span against the extension schema, and report a value of the wrong type once.
+
 ## 0.1.3 (2026-11-28)
 
 - build: Update the vendored Lua modules to 2.14.0.
