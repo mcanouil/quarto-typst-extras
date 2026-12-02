@@ -1,0 +1,21 @@
+---
+title: Switch off
+format:
+  typst:
+    keep-typ: true
+filters:
+  - typst-extras
+extensions:
+  typst-extras:
+    enabled: false
+    watermark: DRAFT
+_quarto:
+  tests:
+    typst:
+      noErrors: default
+      ensureTypstFileRegexMatches:
+        - []
+        - ["typst-extras"]
+---
+
+Body text that stays as it is.

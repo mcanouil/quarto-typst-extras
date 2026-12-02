@@ -1,2 +1,6 @@
 /.quarto/
 **/*.quarto_ipynb
+enabled-off.typ
+enabled-off.pdf
+enabled-on.typ
+enabled-on.pdf

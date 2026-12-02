@@ -12,6 +12,17 @@ This will install the extension under the `_extensions` subdirectory.
 
 If you are using version control, you will want to check in this directory.
 
+## Turning the extension off
+
+Set `enabled: false` under `extensions.typst-extras` in the front matter of a page.
+The extension then leaves that page as it is.
+
+```yaml
+extensions:
+  typst-extras:
+    enabled: false
+```
+
 ## Documentation
 
 The full documentation lives at <https://m.canouil.dev/quarto-typst-extras/>: every option, the Typst book behaviour, the validation messages, the limitations, and worked examples.

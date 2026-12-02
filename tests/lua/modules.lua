@@ -87,7 +87,7 @@ local function read_fails_with(fields, fragment)
   return not passed and message:find(fragment, 1, true) ~= nil
 end
 check('read unknown key fails', read_fails_with(pandoc.MetaMap({ watermrk = pandoc.MetaBool(true) }),
-  'options: unknown key watermrk. Known keys: list-of, watermark, sections.'), true)
+  'options: unknown key watermrk. Known keys: enabled, list-of, watermark, sections.'), true)
 check('read block that is not a map fails', read_fails_with(pandoc.MetaBool(true),
   'options: extensions.typst-extras must be a map.'), true)
 check('read keeps an empty list apart from an empty map',
