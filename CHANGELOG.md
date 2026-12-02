@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat: Add the `enabled` switch. (#12)
+
 ## 0.2.0 (2026-12-01)
 
 - feat: Check the attributes of every Div and Span against the extension schema.

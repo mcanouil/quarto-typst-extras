@@ -1,0 +1,21 @@
+---
+title: Switch on
+format:
+  typst:
+    keep-typ: true
+filters:
+  - typst-extras
+extensions:
+  typst-extras:
+    enabled: true
+    watermark: DRAFT
+_quarto:
+  tests:
+    typst:
+      noErrors: default
+      ensureTypstFileRegexMatches:
+        - ["foreground: typst-extras-watermark\\("]
+        - []
+---
+
+Body text under a watermark.
