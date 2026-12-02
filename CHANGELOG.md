@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0 (2026-12-02)
+
 - feat: Add the `enabled` switch. (#12)
 
 ## 0.2.0 (2026-12-01)
