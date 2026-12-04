@@ -136,6 +136,7 @@ $$
 - With `math-alt-fallback: tex`, every other formula gets its TeX source on one line as alternative text, which PDF/UA-1 needs.
   A labelled formula with no `alt` gets it too.
   A formula with its own `alt` keeps it.
+- If Quarto writes the equation call in a shape that this extension does not know, the formula stays as it is and a warning names its TeX source.
 - A formula with a label (`{#eq-energy}`) is left to Quarto, which already handles `alt` on a labelled equation.
 - The text can contain double quotes, backslashes and curly quotes.
   The extension escapes them for Typst.

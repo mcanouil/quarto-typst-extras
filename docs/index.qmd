@@ -22,7 +22,7 @@ anchor-sections: false
 
 # Typst Extras
 
-[Lists of floats, formula alternative text, appendices and watermarks for Typst output.]{.atelier-lead}
+[Lists of floats, formula and figure alternative text, appendices and watermarks for Typst output.]{.atelier-lead}
 
 ::: {.atelier-actions}
 

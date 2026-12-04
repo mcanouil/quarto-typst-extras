@@ -152,8 +152,12 @@ local odd_tail = { pandoc.Para({
   pandoc.Math('DisplayMath', 'c'),
   pandoc.RawInline('typst', '])<eq-c>'),
 }) }
+local warned_odd = #logged.warning
 check('math alt fallback tex leaves an equation call with an unknown tail', typst_of(odd_tail, { ['math-alt-fallback'] = 'tex' }):find(
   'alt:', 1, true), nil)
+check('math alt fallback tex warns about an equation call with an unknown tail', #logged.warning, warned_odd + 1)
+check('math alt fallback warning names the TeX source',
+  logged.warning[#logged.warning]:find('math-alt: no alt text for the formula "c".', 1, true) ~= nil, true)
 local with_alt = { pandoc.Para({ pandoc.Span({ pandoc.Math('InlineMath', 'y') }, { alt = 'why' }) }) }
 local with_alt_typst = typst_of(with_alt, { ['math-alt-fallback'] = 'tex' })
 check('math alt fallback tex keeps an alt text', with_alt_typst:find('alt: "why"', 1, true) ~= nil

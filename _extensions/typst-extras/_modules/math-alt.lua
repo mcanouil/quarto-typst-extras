@@ -184,6 +184,8 @@ local function tex_fallback(inlines)
             return opening .. alt
           end, 1)
           changed = true
+        elseif call == 'unknown' then
+          options.warn(MODULE_NAME, 'no alt text for the formula "' .. M.tex_alt(inline.text) .. '". Its equation call has a shape that this extension does not know.')
         end
         result:insert(inline)
       else
