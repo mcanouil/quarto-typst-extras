@@ -93,7 +93,7 @@ options:
     type: string
     default: "none"
     enum: [none, tex]
-    description: "The alt text of a formula with no alt text of its own. Use tex to give it its TeX source, which PDF/UA-1 needs; none leaves it without one."
+    description: "The alt text of a formula with no alt text of its own. Use tex to give it its TeX source, which PDF/UA-1 needs. With none, the formula keeps no alternative text."
 
 attributes:
   Span:
