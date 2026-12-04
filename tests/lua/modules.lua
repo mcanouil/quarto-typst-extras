@@ -87,7 +87,7 @@ local function read_fails_with(fields, fragment)
   return not passed and message:find(fragment, 1, true) ~= nil
 end
 check('read unknown key fails', read_fails_with(pandoc.MetaMap({ watermrk = pandoc.MetaBool(true) }),
-  'options: unknown key watermrk. Known keys: enabled, list-of, watermark, sections.'), true)
+  'options: unknown key watermrk. Known keys: enabled, list-of, watermark, sections, math-alt-fallback.'), true)
 check('read block that is not a map fails', read_fails_with(pandoc.MetaBool(true),
   'options: extensions.typst-extras must be a map.'), true)
 check('read keeps an empty list apart from an empty map',
@@ -117,6 +117,51 @@ check('math alt escapes quote, backslash and newline', math_alt.open_call(true, 
   '#math.equation(block: true, alt: "a \\"b\\" \\\\c\\nd", ')
 check('math alt straightens curly quotes', math_alt.open_call(false, '\u{201C}a\u{201D} \u{2019}b'),
   '#math.equation(block: false, alt: "\\"a\\" \'b", ')
+check('math alt tex text on one line', math_alt.tex_alt('  a +\n  b  '), 'a + b')
+check('math alt fallback is none by default', math_alt.fallback({}), 'none')
+check('math alt fallback tex', math_alt.fallback({ ['math-alt-fallback'] = 'tex' }), 'tex')
+local fallback_passed, fallback_message = pcall(math_alt.fallback, { ['math-alt-fallback'] = 'latex' })
+check('math alt unknown fallback fails', not fallback_passed
+  and fallback_message:find('math-alt: unsupported math-alt-fallback latex. Use one of: none, tex.', 1, true) ~= nil, true)
+
+quarto.doc.is_format = function(format) return format == 'typst' end
+local function typst_of(blocks, config)
+  return pandoc.write(math_alt.apply(pandoc.Pandoc(blocks), config), 'typst')
+end
+local plain_maths = { pandoc.Para({ pandoc.Math('InlineMath', 'x^2') }) }
+check('math alt fallback off leaves maths as it is', typst_of(plain_maths, {}):find('math.equation', 1, true), nil)
+check('math alt fallback tex wraps maths', typst_of(plain_maths, { ['math-alt-fallback'] = 'tex' }):find(
+  '#math.equation(block: false, alt: "x^2", $x^2$.body)', 1, true) ~= nil, true)
+local labelled = { pandoc.Para({
+  pandoc.RawInline('typst', '#math.equation(block: true, numbering: equation-numbering, [ '),
+  pandoc.Math('DisplayMath', 'a = b'),
+  pandoc.RawInline('typst', ' ])<eq-a>'),
+}) }
+check('math alt fallback tex adds alt to a labelled equation', typst_of(labelled, { ['math-alt-fallback'] = 'tex' }):find(
+  '#math.equation(alt: "a = b", block: true, numbering: equation-numbering, [ ', 1, true) ~= nil, true)
+local curly = '\u{201C}a\u{201D}'
+local labelled_curly = { pandoc.Para({
+  pandoc.RawInline('typst', '#math.equation(block: true, numbering: equation-numbering, [ '),
+  pandoc.Math('DisplayMath', curly),
+  pandoc.RawInline('typst', ' ])<eq-b>'),
+}) }
+check('math alt fallback tex straightens quotes in a labelled equation', typst_of(labelled_curly, { ['math-alt-fallback'] = 'tex' }):find(
+  'alt: "\\"a\\""', 1, true) ~= nil, true)
+local odd_tail = { pandoc.Para({
+  pandoc.RawInline('typst', '#math.equation(block: true, ['),
+  pandoc.Math('DisplayMath', 'c'),
+  pandoc.RawInline('typst', '])<eq-c>'),
+}) }
+local warned_odd = #logged.warning
+check('math alt fallback tex leaves an equation call with an unknown tail', typst_of(odd_tail, { ['math-alt-fallback'] = 'tex' }):find(
+  'alt:', 1, true), nil)
+check('math alt fallback tex warns about an equation call with an unknown tail', #logged.warning, warned_odd + 1)
+check('math alt fallback warning names the TeX source',
+  logged.warning[#logged.warning]:find('math-alt: no alt text for the formula "c".', 1, true) ~= nil, true)
+local with_alt = { pandoc.Para({ pandoc.Span({ pandoc.Math('InlineMath', 'y') }, { alt = 'why' }) }) }
+local with_alt_typst = typst_of(with_alt, { ['math-alt-fallback'] = 'tex' })
+check('math alt fallback tex keeps an alt text', with_alt_typst:find('alt: "why"', 1, true) ~= nil
+  and with_alt_typst:find('alt: "y"', 1, true) == nil, true)
 
 local function header_after(config)
   local before = #included

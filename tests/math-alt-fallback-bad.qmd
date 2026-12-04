@@ -1,0 +1,23 @@
+---
+title: Bad maths alt fallback
+format:
+  typst:
+    keep-typ: true
+filters:
+  - typst-extras
+extensions:
+  typst-extras:
+    math-alt-fallback: latex
+_quarto:
+  tests:
+    run:
+      extension-test:
+        errors: strict
+    typst:
+      shouldError: true
+      printsMessage:
+        level: ERROR
+        regex: '\[typst-extras\] math-alt: unsupported math-alt-fallback latex'
+---
+
+Some maths: $x$.

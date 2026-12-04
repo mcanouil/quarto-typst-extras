@@ -1,0 +1,21 @@
+---
+title: Figure alt text
+format:
+  typst:
+    keep-typ: true
+    pdf-standard: ua-1
+filters:
+  - typst-extras
+_quarto:
+  tests:
+    typst:
+      noErrors: default
+      ensureTypstFileRegexMatches:
+        - - '#align\(center\)\[#box\(image\("figure\.svg", alt: "A centred square\."\)\)\]'
+          - '#align\(right\)\[#box\(image\("figure\.svg", alt: "Own alt text\."\)\)\]'
+        - ['alt: "Not this one\."']
+---
+
+![](figure.svg){fig-align="center" fig-alt="A centred square."}
+
+![](figure.svg){fig-align="right" alt="Own alt text." fig-alt="Not this one."}

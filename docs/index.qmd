@@ -1,7 +1,7 @@
 ---
 title: "Typst Extras"
-subtitle: "Lists of floats, formula alternative text, appendices and watermarks for Typst output."
-description: "Typst Extras adds five features to any Quarto Typst format: lists of floats, chapter numbering, alternative text for formulas, appendix and supplementary sections, and watermarks."
+subtitle: "Lists of floats, formula and figure alternative text, appendices and watermarks for Typst output."
+description: "Typst Extras adds five features to any Quarto Typst format: lists of floats, chapter numbering, alternative text for formulas and figures, appendix and supplementary sections, and watermarks."
 authors:
   - name: "Mickaël CANOUIL, _Ph.D._"
     orcid: "0000-0002-3396-4549"
@@ -22,7 +22,7 @@ anchor-sections: false
 
 # Typst Extras
 
-[Lists of floats, formula alternative text, appendices and watermarks for Typst output.]{.atelier-lead}
+[Lists of floats, formula and figure alternative text, appendices and watermarks for Typst output.]{.atelier-lead}
 
 ::: {.atelier-actions}
 
@@ -60,7 +60,7 @@ Install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto-wi
 
 :::
 
-Quarto's Typst output has no list of listings, no alternative text for a formula, no appendix that works outside a book, and no watermark.
+Quarto's Typst output has no list of listings, no alternative text for a formula or an aligned figure, no appendix that works outside a book, and no watermark.
 You can write the Typst for each one, but you then copy it into every project and keep it in step with your template.
 Typst Extras does this in one filter, and it works with Quarto's default Typst format, with Typst books and with third-party Typst templates.
 

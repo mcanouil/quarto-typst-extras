@@ -1,0 +1,47 @@
+---
+title: Maths alt text from the TeX source
+format:
+  typst:
+    keep-typ: true
+    pdf-standard: ua-1
+  html: default
+filters:
+  - typst-extras
+extensions:
+  typst-extras:
+    math-alt-fallback: tex
+_quarto:
+  tests:
+    typst:
+      noErrors: default
+      ensureTypstFileRegexMatches:
+        - - 'math\.equation\(block: false, alt: "x\^2 \+ y", \$x\^2 \+ y\$\.body\)'
+          - 'math\.equation\(block: true, alt: "e\^\{i\\\\pi\} \+ 1 = 0", \$ e\^\(i pi\) \+ 1 = 0 \$\.body\)'
+          - 'math\.equation\(alt: "a = b", block: true, numbering: equation-numbering, \['
+          - 'alt: "C", \['
+          - 'math\.equation\(block: false, alt: "z squared", \$z\^2\$\.body\)'
+        - ['alt: "c = d"', 'alt: "z\^2"']
+    html:
+      ensureFileRegexMatches:
+        - ['x\^2']
+        - ['math\.equation']
+---
+
+Inline maths: $x^2 +
+y$.
+
+$$ e^{i\pi} + 1 = 0 $$
+
+$$ a = b $$ {#eq-a}
+
+$$ c = d $$ {#eq-c alt="C"}
+
+Maths with its own alt text: [$z^2$]{alt="z squared"}.
+
+```{=typst}
+#context {
+  let equations = query(math.equation)
+  assert.eq(equations.len(), 5, message: "expected one equation per source maths")
+  assert(equations.all(e => e.alt != none), message: "expected an alt text on every equation")
+}
+```
