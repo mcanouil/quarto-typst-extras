@@ -10,13 +10,21 @@
 ---   In other formats the `alt` attribute is removed.
 ---   A wrapper that carries nothing but `alt` is removed too, so the maths stays as it was;
 ---   a wrapper with an identifier, a class or another attribute is kept.
+---   With `math-alt-fallback: tex`, every other formula in Typst gets its TeX source as alt text.
 
 local emit = require(quarto.utils.resolve_path('_modules/emit.lua'):gsub('%.lua$', ''))
+local options = require(quarto.utils.resolve_path('_modules/options.lua'):gsub('%.lua$', ''))
 
 local M = {}
 
 --- This module also acts outside Typst output, where it removes the wrapper.
 M.all_formats = true
+
+--- Name of the module in messages.
+local MODULE_NAME = 'math-alt'
+
+--- Values of the `math-alt-fallback` option, in the order shown in messages.
+local FALLBACKS = { 'none', 'tex' }
 
 --- Prefix of the identifier of a Quarto equation.
 local EQUATION_PREFIX = 'eq-'
@@ -113,13 +121,82 @@ local function wrap(math, alt)
   })
 end
 
+--- Answer the alt text of maths from its TeX source: the source on one line.
+--- @param tex string The TeX source
+--- @return string
+function M.tex_alt(tex)
+  return (tex:gsub('%s+', ' '):gsub('^ ', ''):gsub(' $', ''))
+end
+
+--- Read the `math-alt-fallback` option.
+--- Stops the render on a value that is not known.
+--- @param config table The normalised `typst-extras` options
+--- @return string The fallback: `none` or `tex`
+function M.fallback(config)
+  local value = config['math-alt-fallback']
+  if value == nil then
+    return 'none'
+  end
+  for _, known in ipairs(FALLBACKS) do
+    if value == known then
+      return value
+    end
+  end
+  options.fail(MODULE_NAME, 'unsupported math-alt-fallback ' .. tostring(value) .. '. Use one of: ' .. table.concat(FALLBACKS, ', ') .. '.')
+  return 'none'
+end
+
+--- Tell whether an inline is raw Typst that opens an equation call, which the next inline, the maths, completes.
+--- This is the call of this module, or the call that Quarto writes for a labelled equation.
+--- @param inline pandoc.Inline|nil
+--- @return boolean
+local function opens_equation(inline)
+  if inline == nil or inline.t ~= 'RawInline' or inline.format ~= 'typst' then
+    return false
+  end
+  local text = inline.text
+  return text:find('#math.equation(', 1, true) ~= nil and (text:sub(-2) == ', ' or text:sub(-2) == '[ ')
+end
+
+--- Give the TeX source as alt text to each formula of an inline list that has none.
+--- A formula in an equation call without `alt:` gets the argument; any other formula gets the call.
+--- @param inlines pandoc.Inlines
+--- @return pandoc.Inlines|nil
+local function tex_fallback(inlines)
+  local result = pandoc.Inlines({})
+  local changed = false
+  for _, inline in ipairs(inlines) do
+    if inline.t == 'Math' then
+      local previous = result[#result]
+      if opens_equation(previous) then
+        if not previous.text:find('alt:', 1, true) then
+          local alt = 'alt: ' .. emit.string(M.tex_alt(inline.text)) .. ', '
+          previous.text = previous.text:gsub('#math%.equation%(', function(call)
+            return call .. alt
+          end, 1)
+          changed = true
+        end
+        result:insert(inline)
+      else
+        result:extend(wrap(inline, M.tex_alt(inline.text)))
+        changed = true
+      end
+    else
+      result:insert(inline)
+    end
+  end
+  return changed and result or nil
+end
+
 --- Add alt texts to the unlabelled maths of the document.
+--- With the `tex` fallback, give the TeX source as alt text to every other formula in Typst.
 --- @param doc pandoc.Pandoc The document
 --- @param config table The normalised `typst-extras` options
 --- @return pandoc.Pandoc
 function M.apply(doc, config)
   local is_typst = quarto.doc.is_format('typst')
-  return doc:walk({
+  local fallback = M.fallback(config)
+  doc = doc:walk({
     Span = function(span)
       if not is_candidate(span) then
         return nil
@@ -147,6 +224,10 @@ function M.apply(doc, config)
       return pandoc.Para(wrap(math, div.attributes['alt']))
     end,
   })
+  if is_typst and fallback == 'tex' then
+    doc = doc:walk({ Inlines = tex_fallback })
+  end
+  return doc
 end
 
 return M

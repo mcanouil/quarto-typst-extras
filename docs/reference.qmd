@@ -31,6 +31,7 @@ extensions:
     sections:
       appendix-delimiter: "."
       supplementary-prefix: "S"
+    math-alt-fallback: tex
 ```
 
 ### Options
@@ -52,6 +53,7 @@ extensions:
 | `watermark.width` | percentage or length | `50%` | The width of an image, as a percentage or in `pt`, `mm`, `cm`, `in` or `em`. |
 | `sections.appendix-delimiter` | string | `"."` | The text between the appendix letter and the number. |
 | `sections.supplementary-prefix` | string | `"S"` | The prefix of supplementary headings and floats. |
+| `math-alt-fallback` | string | `none` | The alternative text of a formula with no `alt`: `tex` gives it its TeX source, `none` leaves it without one. |
 
 : Typst Extras options. {.striped .hover tbl-colwidths="[27,16,17,40]"}
 
@@ -130,13 +132,28 @@ $$
 :::
 ```
 
-- This module needs no option.
+- The `alt` attribute needs no option.
+- With `math-alt-fallback: tex`, every other formula gets its TeX source on one line as alternative text, which PDF/UA-1 needs.
+  A labelled formula with no `alt` gets it too.
+  A formula with its own `alt` keeps it.
 - A formula with a label (`{#eq-energy}`) is left to Quarto, which already handles `alt` on a labelled equation.
 - The text can contain double quotes, backslashes and curly quotes.
   The extension escapes them for Typst.
 - In other formats, the extension removes the `alt` attribute and keeps the formula.
   A span or div that has only the `alt` attribute is removed too.
   A span or div with an identifier, a class or another attribute stays, without `alt`.
+
+## Alternative text for figures
+
+An image with `fig-alt` and no `alt` gets its `fig-alt` text as `alt`.
+Quarto drops `fig-alt` in Typst for an image with `fig-align` and no caption, and PDF/UA-1 stops on an image with no alternative text.
+
+```markdown
+![](diagram.svg){fig-align="center" fig-alt="A flow chart of the three steps."}
+```
+
+- This step needs no option.
+- An image with its own `alt` keeps it.
 
 ## Sections
 
@@ -278,13 +295,14 @@ extensions:
 
 These problems stop the render with an error that starts with `[typst-extras]`:
 
-- `extensions.typst-extras` is not a map, or has a key that is not `list-of`, `watermark` or `sections`.
+- `extensions.typst-extras` is not a map, or has a key that is not `list-of`, `watermark`, `sections` or `math-alt-fallback`.
   The message names the key and lists the known keys.
 - `list-of` has a value that is not `true`, a list or a map, or one of its parts has the wrong type.
 - `list-of` is an empty list, or `list-of.kinds` is `false` or an empty list.
 - The `list-of` map has a key that is not `kinds`, `titles` or `page-break`.
 - `list-of` names a kind that is not known.
   The message lists the known kinds.
+- `math-alt-fallback` is not `none` or `tex`.
 - `sections` is not a map, or has a key that is not `appendix-delimiter` or `supplementary-prefix`.
 - `sections.appendix-delimiter` or `sections.supplementary-prefix` is not a string.
 - `watermark` has an unknown key, sets both `text` and `image`, sets neither, or gives an empty `text` or `image` string.
