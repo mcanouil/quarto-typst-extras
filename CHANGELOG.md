@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.0 (2026-12-04)
+
 - feat: Add the `math-alt-fallback` option. With `tex`, a formula with no alternative text gets its TeX source, so the PDF passes PDF/UA-1.
 - fix: Keep the `fig-alt` text of an image with `fig-align` and no caption, which Quarto drops in Typst.
 
