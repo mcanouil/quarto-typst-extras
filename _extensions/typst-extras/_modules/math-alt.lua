@@ -121,11 +121,11 @@ local function wrap(math, alt)
   })
 end
 
---- Answer the alt text of maths from its TeX source: the source on one line.
+--- Answer the alt text of maths from its TeX source: the source on one line, with straight quotes.
 --- @param tex string The TeX source
 --- @return string
 function M.tex_alt(tex)
-  return (tex:gsub('%s+', ' '):gsub('^ ', ''):gsub(' $', ''))
+  return straighten((tex:gsub('%s+', ' '):gsub('^ ', ''):gsub(' $', '')))
 end
 
 --- Read the `math-alt-fallback` option.
@@ -146,20 +146,28 @@ function M.fallback(config)
   return 'none'
 end
 
---- Tell whether an inline is raw Typst that opens an equation call, which the next inline, the maths, completes.
---- This is the call of this module, or the call that Quarto writes for a labelled equation.
+--- Tell how an inline relates to an equation call that the next inline, the maths, completes.
+--- The call is the one of this module, or the one that Quarto writes for a labelled equation.
 --- @param inline pandoc.Inline|nil
---- @return boolean
-local function opens_equation(inline)
+--- @return string `open` when the call takes an argument before the maths, `unknown` when it is an equation call of another shape, `none` otherwise
+local function equation_call(inline)
   if inline == nil or inline.t ~= 'RawInline' or inline.format ~= 'typst' then
-    return false
+    return 'none'
   end
   local text = inline.text
-  return text:find('#math.equation(', 1, true) ~= nil and (text:sub(-2) == ', ' or text:sub(-2) == '[ ')
+  if text:find('#math.equation(', 1, true) == nil then
+    return 'none'
+  end
+  if text:sub(-2) == ', ' or text:sub(-2) == '[ ' then
+    return 'open'
+  end
+  return 'unknown'
 end
 
 --- Give the TeX source as alt text to each formula of an inline list that has none.
---- A formula in an equation call without `alt:` gets the argument; any other formula gets the call.
+--- A formula in an equation call without `alt:` gets the argument.
+--- A formula after an equation call of an unknown shape stays as it is.
+--- Any other formula gets the call.
 --- @param inlines pandoc.Inlines
 --- @return pandoc.Inlines|nil
 local function tex_fallback(inlines)
@@ -168,11 +176,12 @@ local function tex_fallback(inlines)
   for _, inline in ipairs(inlines) do
     if inline.t == 'Math' then
       local previous = result[#result]
-      if opens_equation(previous) then
-        if not previous.text:find('alt:', 1, true) then
+      local call = equation_call(previous)
+      if call ~= 'none' then
+        if call == 'open' and not previous.text:find('alt:', 1, true) then
           local alt = 'alt: ' .. emit.string(M.tex_alt(inline.text)) .. ', '
-          previous.text = previous.text:gsub('#math%.equation%(', function(call)
-            return call .. alt
+          previous.text = previous.text:gsub('#math%.equation%(', function(opening)
+            return opening .. alt
           end, 1)
           changed = true
         end

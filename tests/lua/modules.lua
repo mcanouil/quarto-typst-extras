@@ -139,6 +139,21 @@ local labelled = { pandoc.Para({
 }) }
 check('math alt fallback tex adds alt to a labelled equation', typst_of(labelled, { ['math-alt-fallback'] = 'tex' }):find(
   '#math.equation(alt: "a = b", block: true, numbering: equation-numbering, [ ', 1, true) ~= nil, true)
+local curly = '\u{201C}a\u{201D}'
+local labelled_curly = { pandoc.Para({
+  pandoc.RawInline('typst', '#math.equation(block: true, numbering: equation-numbering, [ '),
+  pandoc.Math('DisplayMath', curly),
+  pandoc.RawInline('typst', ' ])<eq-b>'),
+}) }
+check('math alt fallback tex straightens quotes in a labelled equation', typst_of(labelled_curly, { ['math-alt-fallback'] = 'tex' }):find(
+  'alt: "\\"a\\""', 1, true) ~= nil, true)
+local odd_tail = { pandoc.Para({
+  pandoc.RawInline('typst', '#math.equation(block: true, ['),
+  pandoc.Math('DisplayMath', 'c'),
+  pandoc.RawInline('typst', '])<eq-c>'),
+}) }
+check('math alt fallback tex leaves an equation call with an unknown tail', typst_of(odd_tail, { ['math-alt-fallback'] = 'tex' }):find(
+  'alt:', 1, true), nil)
 local with_alt = { pandoc.Para({ pandoc.Span({ pandoc.Math('InlineMath', 'y') }, { alt = 'why' }) }) }
 local with_alt_typst = typst_of(with_alt, { ['math-alt-fallback'] = 'tex' })
 check('math alt fallback tex keeps an alt text', with_alt_typst:find('alt: "why"', 1, true) ~= nil
