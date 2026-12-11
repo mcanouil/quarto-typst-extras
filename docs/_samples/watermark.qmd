@@ -1,6 +1,7 @@
 ---
 format:
   typst:
+    output-file: watermark.pdf
     papersize: a6
     margin:
       x: 1.2cm
@@ -21,3 +22,18 @@ extensions:
 
 Every page of this document carries the watermark.
 The text sits in the page foreground, in grey, at 15% opacity.
+
+{{< pagebreak >}}
+
+# Results
+
+| Name  | Value |
+|-------|-------|
+| alpha | 1     |
+| beta  | 2     |
+
+{{< pagebreak >}}
+
+# Conclusion
+
+The watermark is on the last page too.

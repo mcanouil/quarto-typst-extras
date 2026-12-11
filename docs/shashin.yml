@@ -1,0 +1,60 @@
+version: 1
+root: ..
+build: _samples
+output: assets/gallery
+base-path: "/quarto-typst-extras"
+inputs:
+  - _samples
+  - ../_extensions/typst-extras
+  - _scripts/capture.sh
+  - _scripts/render-samples.sh
+  - _scripts/sync-extension.sh
+shots:
+  - name: list-of-typst-1
+    source: _output/list-of.pdf
+    kind: pdf
+    target: "1"
+  - name: list-of-typst-2
+    source: _output/list-of.pdf
+    kind: pdf
+    target: "2"
+  - name: list-of-typst-3
+    source: _output/list-of.pdf
+    kind: pdf
+    target: "3"
+  - name: math-alt-typst-1
+    source: _output/math-alt.pdf
+    kind: pdf
+    target: "1"
+  - name: math-alt-typst-2
+    source: _output/math-alt.pdf
+    kind: pdf
+    target: "2"
+  - name: math-alt-typst-3
+    source: _output/math-alt.pdf
+    kind: pdf
+    target: "3"
+  - name: sections-typst-1
+    source: _output/sections.pdf
+    kind: pdf
+    target: "1"
+  - name: sections-typst-2
+    source: _output/sections.pdf
+    kind: pdf
+    target: "2"
+  - name: sections-typst-3
+    source: _output/sections.pdf
+    kind: pdf
+    target: "3"
+  - name: watermark-typst-1
+    source: _output/watermark.pdf
+    kind: pdf
+    target: "1"
+  - name: watermark-typst-2
+    source: _output/watermark.pdf
+    kind: pdf
+    target: "2"
+  - name: watermark-typst-3
+    source: _output/watermark.pdf
+    kind: pdf
+    target: "3"
