@@ -1,6 +1,7 @@
 ---
 format:
   typst:
+    output-file: sections.pdf
     papersize: a6
     margin:
       x: 1.2cm
@@ -11,6 +12,11 @@ filters:
 number-sections: true
 crossref:
   chapters: true
+extensions:
+  typst-extras:
+    sections:
+      appendix-delimiter: "."
+      supplementary-prefix: "S"
 ---
 
 # Method
@@ -23,6 +29,8 @@ crossref:
 
 See @tbl-values, @sec-extra and @tbl-extra.
 
+{{< pagebreak >}}
+
 # Extra results {.appendix #sec-extra}
 
 | Name  | Value |
@@ -30,6 +38,8 @@ See @tbl-values, @sec-extra and @tbl-extra.
 | gamma | 3     |
 
 : A table in the appendix. {#tbl-extra}
+
+{{< pagebreak >}}
 
 # Raw data {.supplementary}
 

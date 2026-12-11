@@ -1,6 +1,7 @@
 ---
 format:
   typst:
+    output-file: math-alt.pdf
     papersize: a6
     margin:
       x: 1.2cm
@@ -8,12 +9,21 @@ format:
     fontsize: 9pt
 filters:
   - typst-extras
+extensions:
+  typst-extras:
+    math-alt-fallback: tex
 ---
 
 The energy is [$E = mc^2$]{alt="E equals m c squared"}.
+
+{{< pagebreak >}}
 
 ::: {alt="The sum of the first n integers equals n times n plus one, over two."}
 $$
 \sum_{i=1}^{n} i = \frac{n (n + 1)}{2}
 $$
 :::
+
+{{< pagebreak >}}
+
+A formula with no `alt` gets its TeX source as alternative text: $a^2 + b^2 = c^2$.

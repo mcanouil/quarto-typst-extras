@@ -1,6 +1,7 @@
 ---
 format:
   typst:
+    output-file: list-of.pdf
     papersize: a6
     margin:
       x: 1.2cm
@@ -24,9 +25,15 @@ crossref:
 
 : A small table. {#tbl-values}
 
+{{< pagebreak >}}
+
 ```{#lst-hello .python lst-cap="A short script."}
 print("Hello")
 ```
+
+See @lst-hello and @tbl-values.
+
+{{< pagebreak >}}
 
 # Extra results {.appendix}
 

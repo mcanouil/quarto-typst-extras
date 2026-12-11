@@ -10,6 +10,7 @@ page-layout: full
 title-block-style: none
 toc: false
 anchor-sections: false
+lightbox: auto
 ---
 
 ::: {.atelier-landing}
@@ -55,6 +56,75 @@ Install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto-wi
 :::
 
 :::
+
+:::
+
+:::
+
+## See it in each format
+
+The same extension, rendered to Typst PDF with four samples.
+Each tab shows the three pages of one sample.
+
+::: {.panel-tabset}
+
+## Lists of floats
+
+The same short report, rendered with `list-of: [tbl, lst]`.
+The lists of tables and listings open the body, and the appendix table is numbered `A.1`.
+
+::: {layout-ncol=3}
+
+![Lists and table](assets/gallery/list-of-typst-1.png){group="list-of" fig-alt="Page 1: a list of tables and a list of listings, then the heading 1 Method and Table 1.1." width="455" height="641" loading="lazy"}
+
+![Listing](assets/gallery/list-of-typst-2.png){group="list-of" fig-alt="Page 2: Listing 1.1, a short Python script, with a sentence that refers to it and to Table 1.1." width="455" height="641" loading="lazy"}
+
+![Appendix](assets/gallery/list-of-typst-3.png){group="list-of" fig-alt="Page 3: the heading Appendix A, Extra results, and Table A.1." width="455" height="641" loading="lazy"}
+
+:::
+
+## Formula alternative text
+
+The formulas look the same as in plain Quarto.
+The PDF now carries the alternative text, which a screen reader reads in place of the formula.
+
+::: {layout-ncol=3}
+
+![Inline formula](assets/gallery/math-alt-typst-1.png){group="math-alt" fig-alt="Page 1: one sentence with the inline formula E equals m c squared." width="455" height="641" loading="lazy"}
+
+![Display formula](assets/gallery/math-alt-typst-2.png){group="math-alt" fig-alt="Page 2: the display formula for the sum of the first n integers." width="455" height="641" loading="lazy"}
+
+![Fallback](assets/gallery/math-alt-typst-3.png){group="math-alt" fig-alt="Page 3: a sentence with the formula a squared plus b squared equals c squared." width="455" height="641" loading="lazy"}
+
+:::
+
+## Appendix and supplementary
+
+Sections marked `.appendix` and `.supplementary` move to the end.
+Their headings and tables get their own prefix.
+
+::: {layout-ncol=3}
+
+![Method](assets/gallery/sections-typst-1.png){group="sections" fig-alt="Page 1: the heading 1 Method, Table 1.1 and a sentence that refers to the table, the appendix and its table." width="455" height="641" loading="lazy"}
+
+![Appendix](assets/gallery/sections-typst-2.png){group="sections" fig-alt="Page 2: the heading Appendix A, Extra results, with Table A.1." width="455" height="641" loading="lazy"}
+
+![Supplementary](assets/gallery/sections-typst-3.png){group="sections" fig-alt="Page 3: the heading S1 Raw data, with Table S1." width="455" height="641" loading="lazy"}
+
+:::
+
+## Watermark
+
+The text `DRAFT` sits on every page, in grey at 15% opacity.
+It is drawn in the page foreground, so it stays visible over images and tables.
+
+::: {layout-ncol=3}
+
+![First page](assets/gallery/watermark-typst-1.png){group="watermark" fig-alt="Page 1: the heading Draft report and a short paragraph, with the word DRAFT in light grey across the page." width="455" height="641" loading="lazy"}
+
+![Table page](assets/gallery/watermark-typst-2.png){group="watermark" fig-alt="Page 2: the heading Results and a small table, with the same grey word DRAFT across the page." width="455" height="641" loading="lazy"}
+
+![Last page](assets/gallery/watermark-typst-3.png){group="watermark" fig-alt="Page 3: the heading Conclusion and one sentence, with the same grey word DRAFT across the page." width="455" height="641" loading="lazy"}
 
 :::
 
