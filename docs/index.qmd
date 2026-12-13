@@ -61,7 +61,7 @@ Install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto-wi
 
 :::
 
-## See it in each format
+## See it in a PDF
 
 Three short samples, rendered to Typst PDF.
 Each tab shows the top of the pages that carry the feature.
