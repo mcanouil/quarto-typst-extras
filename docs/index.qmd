@@ -10,6 +10,7 @@ page-layout: full
 title-block-style: none
 toc: false
 anchor-sections: false
+lightbox: auto
 ---
 
 ::: {.atelier-landing}
@@ -55,6 +56,48 @@ Install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto-wi
 :::
 
 :::
+
+:::
+
+:::
+
+## See it in a PDF
+
+Three short samples, rendered to Typst PDF.
+Each tab shows the top of the pages that carry the feature.
+Formula alternative text has no tab: the formula looks the same, and only a screen reader gets the text.
+
+::: {.panel-tabset}
+
+## Lists of floats
+
+A short report, rendered with `list-of: [tbl, lst]`.
+The lists of tables and listings open the body, with the page of each entry.
+The appendix table is listed as `A.1`.
+
+![Lists and table](assets/gallery/list-of-typst-1.png){group="list-of" fig-alt="Page 1: a List of Tables with Table 1.1 on page 1 and Table A.1 on page 3, a List of Listings with Listing 1.1 on page 2, then the heading 1 Method and Table 1.1." width="455" height="309" loading="lazy"}
+
+## Appendix and supplementary
+
+Sections marked `.appendix` and `.supplementary` move to the end.
+Their headings and tables get their own prefix.
+
+![Method](assets/gallery/sections-typst-1.png){group="sections" fig-alt="Page 1: the heading 1 Method, Table 1.1, and the sentence See Table 1.1, Appendix A and Table A.1." width="455" height="213" loading="lazy"}
+
+![Appendix](assets/gallery/sections-typst-2.png){group="sections" fig-alt="Page 2: the heading Appendix A, Extra results, and Table A.1, a table in the appendix." width="455" height="140" loading="lazy"}
+
+![Supplementary](assets/gallery/sections-typst-3.png){group="sections" fig-alt="Page 3: the heading S1 Raw data and Table S1, a supplementary table." width="455" height="137" loading="lazy"}
+
+## Watermark
+
+The text `DRAFT` sits on every page, in grey at 15% opacity.
+It is drawn in the page foreground, so it stays visible over images and tables.
+
+::: {layout-ncol=2}
+
+![First page](assets/gallery/watermark-typst-1.png){group="watermark" fig-alt="Page 1: the heading Draft report and a short paragraph, with the word DRAFT in light grey on a diagonal below the text." width="455" height="380" loading="lazy"}
+
+![Second page](assets/gallery/watermark-typst-2.png){group="watermark" fig-alt="Page 2: the heading Results and a small table, with the same grey diagonal word DRAFT below the table." width="455" height="396" loading="lazy"}
 
 :::
 

@@ -1,0 +1,50 @@
+---
+format:
+  typst:
+    output-file: sections.pdf
+    papersize: a6
+    margin:
+      x: 1.2cm
+      y: 1.2cm
+    fontsize: 9pt
+filters:
+  - typst-extras
+number-sections: true
+crossref:
+  chapters: true
+extensions:
+  typst-extras:
+    sections:
+      appendix-delimiter: "."
+      supplementary-prefix: "S"
+---
+
+# Method
+
+| Name  | Value |
+|-------|-------|
+| alpha | 1     |
+
+: A small table. {#tbl-values}
+
+See @tbl-values, @sec-extra and @tbl-extra.
+
+{{< pagebreak >}}
+
+# Extra results {.appendix #sec-extra}
+
+| Name  | Value |
+|-------|-------|
+| gamma | 3     |
+
+: A table in the appendix. {#tbl-extra}
+
+{{< pagebreak >}}
+
+# Raw data {.supplementary}
+
+| Name  | Value |
+|-------|-------|
+| delta | 4     |
+
+: A supplementary table. {#tbl-raw}
