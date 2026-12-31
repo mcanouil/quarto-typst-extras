@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: A wrong option that does not stop the render no longer makes Quarto 2 end with an error. Both versions of Quarto now show a warning and write the page. (#18)
+
 ## 0.4.0 (2026-12-04)
 
 - feat: Add the `math-alt-fallback` option. With `tex`, a formula with no alternative text gets its TeX source, so the PDF passes PDF/UA-1.
