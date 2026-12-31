@@ -1,4 +1,4 @@
-# Supporting material {.supplementary #sec-supp}
+# Supporting material {#sec-supp .supplementary}
 
 ![A supplementary square.](figure.svg){#fig-supp fig-alt="A blue square."}
 

@@ -1,4 +1,4 @@
-# First supplement {.supplementary #sec-supp-one}
+# First supplement {#sec-supp-one .supplementary}
 
 ![A first supplementary square.](figure.svg){#fig-supp-one fig-alt="A blue square."}
 

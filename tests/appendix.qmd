@@ -52,7 +52,7 @@ The details come from @knuth1984.
 Bare -@sec-extra and bare -@sec-extra-detail.
 Custom [Annex @sec-extra-detail].
 
-# Extra {.appendix #sec-extra}
+# Extra {#sec-extra .appendix}
 
 ![Extra square.](figure.svg){#fig-extra fig-alt="A blue square."}
 

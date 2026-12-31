@@ -20,7 +20,7 @@ _quarto:
       noErrors: default
 ---
 
-# First supplement {.supplementary #sec-supp}
+# First supplement {#sec-supp .supplementary}
 
 ![First square.](figure.svg){#fig-first fig-alt="A blue square."}
 

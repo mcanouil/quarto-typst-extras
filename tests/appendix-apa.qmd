@@ -38,7 +38,7 @@ A statement.
 
 See @sec-extra.
 
-# Extra {.appendix #sec-extra}
+# Extra {#sec-extra .appendix}
 
 ![Extra square.](figure.svg){#fig-extra fig-alt="A blue square."}
 

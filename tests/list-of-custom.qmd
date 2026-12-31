@@ -41,7 +41,7 @@ _quarto:
 
 ## Floats
 
-```{.python #lst-code lst-cap="A listing"}
+```{#lst-code .python lst-cap="A listing"}
 print("hello")
 ```
 
