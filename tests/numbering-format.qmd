@@ -1,0 +1,35 @@
+---
+title: Chapter numbering set under the format
+format:
+  typst:
+    keep-typ: true
+    number-sections: true
+crossref:
+  chapters: true
+filters:
+  - typst-extras
+_quarto:
+  tests:
+    run:
+      extension-test:
+        check: |-
+          text="$(pdftotext "$EXTENSION_TEST_OUTPUT" - | tr '\n' ' ')"
+          for expected in 'Figure 1.1: First' 'Figure 2.1: Second' 'See Figure 2.1'; do
+            printf '%s' "$text" | grep -qF "$expected" || { echo "missing: $expected"; exit 1; }
+          done
+    typst:
+      noErrors: default
+      ensureTypstFileRegexMatches:
+        - - '#let typst-extras-config = \(chapters: true'
+          - 'number-sections: true'
+---
+
+# One
+
+![First square.](figure.svg){#fig-one fig-alt="A blue square."}
+
+# Two
+
+![Second square.](figure.svg){#fig-two fig-alt="A blue square."}
+
+See @fig-two.

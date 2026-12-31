@@ -36,6 +36,20 @@ local CONFIG_FIELDS = {
   'section-prefix', 'chapter-prefix',
 }
 
+--- Check that Quarto numbers the sections.
+--- Quarto 1 does not keep `number-sections` in the metadata at this stage,
+--- so the writer options answer, and they also cover a value set under the format.
+--- Quarto 2 gives a filter the default writer options and keeps the merged value in the metadata.
+--- The filter does not test `quarto.version`, which Quarto 2 reports as 0 to a `post-quarto` filter in Typst.
+--- @param meta pandoc.Meta The document metadata
+--- @return boolean
+local function numbers_sections(meta)
+  if meta['number-sections'] ~= nil then
+    return meta['number-sections'] == true
+  end
+  return PANDOC_WRITER_OPTIONS ~= nil and PANDOC_WRITER_OPTIONS.number_sections == true
+end
+
 --- Read a string from a metadata map, or return the fallback.
 --- @param map any A pandoc metadata map, or nil
 --- @param key string
@@ -65,7 +79,7 @@ local function option_string(block, key, fallback)
 end
 
 --- Read the section settings from the metadata and the options.
---- `number-sections` comes from the writer options, because Quarto does not keep it in the metadata.
+--- `number-sections` comes from `numbers_sections`.
 --- `section-prefix` and `chapter-prefix` are the supplements Quarto writes for `@sec-x`, on a section or a chapter,
 --- so the reference rule can tell them from a custom supplement.
 --- @param meta pandoc.Meta The document metadata
@@ -90,7 +104,7 @@ function M.settings(meta, config)
     ['supplementary-prefix'] = option_string(block, 'supplementary-prefix', 'S'),
     ['appendix-title'] = meta_string(crossref, 'appendix-title', language['crossref-apx-prefix'] or 'Appendix'),
     ['appendix-delim'] = meta_string(crossref, 'appendix-delim', DEFAULT_APPENDIX_DELIM),
-    ['number-sections'] = PANDOC_WRITER_OPTIONS ~= nil and PANDOC_WRITER_OPTIONS.number_sections == true,
+    ['number-sections'] = numbers_sections(meta),
     ['section-prefix'] = meta_string(crossref, 'sec-prefix', language['crossref-sec-prefix'] or 'Section'),
     ['chapter-prefix'] = meta_string(crossref, 'ch-prefix', language['crossref-ch-prefix'] or 'Chapter'),
   }

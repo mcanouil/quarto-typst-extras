@@ -3,6 +3,7 @@
 ## Unreleased
 
 - fix: A wrong option that does not stop the render no longer makes Quarto 2 end with an error. Both versions of Quarto now show a warning and write the page. (#18)
+- fix: With `crossref.chapters: true` and `number-sections: true`, Quarto 2 now numbers figures, tables, listings, equations, callouts and theorems by chapter, as Quarto 1 does.
 
 ## 0.4.0 (2026-12-04)
 
