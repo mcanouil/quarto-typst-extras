@@ -275,6 +275,19 @@ check('sections block that is not a map fails', sections_fail_with(true,
 check('sections unknown key fails', sections_fail_with({ ['appendix-delim'] = '' },
   'sections: unknown key appendix-delim. Known keys: appendix-delimiter, supplementary-prefix.'), true)
 
+--- Read `number-sections` from the writer options and the metadata.
+local function number_sections(writer, value)
+  local before = PANDOC_WRITER_OPTIONS
+  PANDOC_WRITER_OPTIONS = { number_sections = writer }
+  local result = sections.settings(pandoc.Meta({ ['number-sections'] = value }), {})['number-sections']
+  PANDOC_WRITER_OPTIONS = before
+  return result
+end
+check('sections number-sections true in metadata, as in Quarto 2', number_sections(false, true), true)
+check('sections number-sections false in metadata, as in Quarto 2', number_sections(false, false), false)
+check('sections number-sections absent', number_sections(false, nil), false)
+check('sections number-sections from writer options alone, as in Quarto 1', number_sections(true, nil), true)
+
 local defaults = sections.settings(pandoc.Meta({}), {})
 check('sections default chapters', defaults.chapters, false)
 check('sections default appendix-delimiter', defaults['appendix-delimiter'], '.')
