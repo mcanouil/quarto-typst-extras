@@ -7,8 +7,10 @@ name: Test
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+    paths: ["_extensions/**", "tests/**", ".github/workflows/test.yml"]
   push:
     branches: [main]
+    paths: ["_extensions/**", "tests/**", ".github/workflows/test.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -22,9 +24,10 @@ jobs:
   test:
     # `github.event.pull_request` is null on a push, so this reads true there.
     if: ${{ github.event.pull_request.draft != true }}
-    uses: mcanouil/quarto-extension-test/.github/workflows/extension-test.yml@main
+    uses: mcanouil/quarto-extension-test/.github/workflows/extension-test.yml@0.11.1
     with:
-      quarto-channels: '["release", "pre-release"]'
+      quarto-channels: ${{ github.event_name == 'push' && '["release", "minimum"]' || '["release"]' }}
+      q2-channels: '["release"]'
       # The `check` commands of the test documents read the PDF with pdftotext.
       apt-packages: "poppler-utils"
 
@@ -34,16 +37,12 @@ jobs:
     if: ${{ github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        quarto: [release, pre-release]
     steps:
       - uses: actions/checkout@v7
 
       - uses: quarto-dev/quarto-actions/setup@v2
         with:
-          version: ${{ matrix.quarto }}
+          version: release
 
       - name: Run the Typst library and Lua module tests
         run: tests/typst/run.sh

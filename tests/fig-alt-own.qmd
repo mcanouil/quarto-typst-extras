@@ -1,0 +1,21 @@
+---
+title: Own alt text
+format:
+  typst:
+    keep-typ: true
+    pdf-standard: ua-1
+filters:
+  - typst-extras
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "q2 drops the alt attribute of an image that has fig-align, also without this extension, so the filter cannot see it"
+    typst:
+      noErrors: default
+      ensureTypstFileRegexMatches:
+        - ['#align\(right\)\[#box\(image\("figure\.svg", alt: "Own alt text\."\)\)\]']
+        - ['alt: "Not this one\."']
+---
+
+![](figure.svg){fig-align="right" alt="Own alt text." fig-alt="Not this one."}

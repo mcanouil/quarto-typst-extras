@@ -1,0 +1,27 @@
+---
+title: Warning for chapters without numbered sections
+format:
+  typst:
+    keep-typ: true
+crossref:
+  chapters: true
+filters:
+  - typst-extras
+_quarto:
+  tests:
+    typst:
+      noErrors: true
+      printsMessage:
+        level: WARN
+        regex: 'sections:.*number-sections'
+---
+
+# One
+
+![First square.](figure.svg){#fig-one fig-alt="A blue square."}
+
+# Two
+
+![Second square.](figure.svg){#fig-two fig-alt="A blue square."}
+
+See @fig-two.

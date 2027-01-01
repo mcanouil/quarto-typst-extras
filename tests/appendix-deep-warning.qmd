@@ -1,0 +1,52 @@
+---
+title: Warning for a deep appendix heading
+format:
+  typst:
+    keep-typ: true
+number-sections: true
+filters:
+  - typst-extras
+_quarto:
+  tests:
+    typst:
+      noErrors: true
+      printsMessage:
+        level: WARN
+        regex: 'sections:.*level-1.*Deep'
+---
+
+# Body one
+
+::: {.callout-note}
+A note with a heading.
+
+# Inside {.appendix}
+
+Inside text.
+:::
+
+## Deep {.appendix}
+
+Deep text.
+
+# First {.appendix}
+
+![First square.](figure.svg){#fig-first fig-alt="A blue square."}
+
+# Second {.appendix}
+
+![Second square.](figure.svg){#fig-second fig-alt="A blue square."}
+
+# Supporting {.supplementary}
+
+![Supporting square.](figure.svg){#fig-supporting fig-alt="A blue square."}
+
+# Body two
+
+Second body text.
+
+# Last {.appendix}
+
+![Last square.](figure.svg){#fig-last fig-alt="A blue square."}
+
+Last paragraph.

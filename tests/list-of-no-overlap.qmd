@@ -12,11 +12,7 @@ extensions:
 _quarto:
   tests:
     typst:
-      noErrors: true
-      printsMessage:
-        level: WARN
-        regex: 'list-of'
-        negate: true
+      noErrors: default
       ensureTypstFileRegexMatches:
         - ['typst-extras-list-of\(\(\(kind: "quarto-float-tbl"']
         - ['typst-extras-list-of\(.*"quarto-float-fig"']

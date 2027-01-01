@@ -1,0 +1,28 @@
+---
+title: Watermark map
+format:
+  typst:
+    keep-typ: true
+filters:
+  - typst-extras
+extensions:
+  typst-extras:
+    watermark:
+      text: CONFIDENTIAL
+      opacity: 40%
+      angle: 30deg
+      size: 6em
+      colour: "#cc0000"
+_quarto:
+  tests:
+    typst:
+      noErrors: default
+      ensureTypstFileRegexMatches:
+        - - 'typst-extras-watermark\(text:\s*"CONFIDENTIAL"'
+          - 'opacity:\s*40%'
+          - 'angle:\s*30deg'
+          - 'size:\s*6em'
+          - 'colour:\s*rgb\("#cc0000"\)'
+---
+
+Body text under a watermark.

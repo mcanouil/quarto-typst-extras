@@ -20,10 +20,9 @@ _quarto:
           test "$(printf '%s' "$text" | grep -o 'Body two' | wc -l)" -eq 1 || { echo "Body two is not once"; exit 1; }
           ! printf '%s' "$text" | grep -qE "Appendix [A-Z] $dash (Inside|Deep)" || { echo "a nested or deep heading became an appendix"; exit 1; }
     typst:
-      noErrors: true
-      printsMessage:
-        level: WARN
-        regex: 'sections:.*level-1.*Deep'
+      noErrors: default
+      ensureTypstFileRegexMatches:
+        - - '#typst-extras-part-start\("appendix"'
 ---
 
 # Body one

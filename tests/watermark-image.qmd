@@ -15,12 +15,14 @@ _quarto:
   tests:
     run:
       extension-test:
+        q2: "q2 writes the Typst file into the output directory and resolves a raw Typst image path from there, also without this extension"
         check: pdftotext "$EXTENSION_TEST_OUTPUT" - | grep -q 'DRAFT'
     typst:
       noErrors: default
       ensureTypstFileRegexMatches:
         - - 'foreground: typst-extras-watermark\(image: "watermark.svg"'
           - 'position: top \+ right'
+          - 'width:\s*30%'
 ---
 
 Body text under an image watermark.

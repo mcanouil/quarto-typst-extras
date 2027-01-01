@@ -1,0 +1,37 @@
+---
+title: Warning for a deep appendix heading with shifted headings
+format:
+  typst:
+    keep-typ: true
+number-sections: true
+shift-heading-level-by: -1
+filters:
+  - typst-extras
+_quarto:
+  tests:
+    typst:
+      noErrors: true
+      printsMessage:
+        level: WARN
+        regex: 'sections:.*level-1.*Deep'
+---
+
+## Intro
+
+The body.
+
+### Deep {.appendix}
+
+Deep text.
+
+## Extra {.appendix}
+
+![Extra square.](figure.svg){#fig-extra fig-alt="A blue square."}
+
+### Detail
+
+Detail text.
+
+## Methods
+
+The methods.

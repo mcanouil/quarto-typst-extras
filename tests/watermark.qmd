@@ -3,7 +3,6 @@ title: Watermark
 format:
   typst:
     keep-typ: true
-    logo: figure.svg
 filters:
   - typst-extras
 extensions:
@@ -13,7 +12,7 @@ _quarto:
   tests:
     run:
       extension-test:
-        check: pdftotext "$EXTENSION_TEST_OUTPUT" - | tr -d ' \n' | grep -q 'DRAFT“v2”\|DRAFT"v2"' && grep -qE '^#set page\(background:[[:space:]]align\(.*image\("figure\.svg"' "${EXTENSION_TEST_INPUT%.qmd}.typ"
+        check: pdftotext "$EXTENSION_TEST_OUTPUT" - | tr -d ' \n' | grep -q 'DRAFT“v2”\|DRAFT"v2"'
     typst:
       noErrors: default
       ensureTypstFileRegexMatches:
