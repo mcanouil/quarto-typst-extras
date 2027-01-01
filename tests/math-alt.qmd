@@ -38,7 +38,7 @@ $$ e^{i\pi} + 1 = 0 $$
 
 $$ a = b $$ {#eq-a alt="A"}
 
-A kept class: [$y$]{alt="kept" .keep}.
+A kept class: [$y$]{.keep alt="kept"}.
 
 Mixed content: [the value $z$]{alt="mixed"}.
 

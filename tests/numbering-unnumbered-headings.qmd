@@ -22,6 +22,8 @@ _quarto:
           if printf '%s' "$text" | grep -qE '(Figure|Theorem|Note|Equation) \(?0\.'; then echo 'chapter prefix 0 found'; exit 1; fi
     typst:
       noErrors: default
+      ensureTypstFileRegexMatches:
+        - - '#let typst-extras-config = \(chapters: true'
 ---
 
 # One

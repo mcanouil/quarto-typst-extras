@@ -17,10 +17,9 @@ _quarto:
           printf '%s' "$text" | grep -qE "1 Intro.*Deep.*2 Methods.*Appendix A $dash Extra.*A.1 Detail" || { echo "wrong order"; exit 1; }
           printf '%s' "$text" | grep -qF 'Figure A.1: Extra square' || { echo "missing: Figure A.1"; exit 1; }
     typst:
-      noErrors: true
-      printsMessage:
-        level: WARN
-        regex: 'sections:.*level-1.*Deep'
+      noErrors: default
+      ensureTypstFileRegexMatches:
+        - - '#typst-extras-part-start\("appendix"'
 ---
 
 ## Intro

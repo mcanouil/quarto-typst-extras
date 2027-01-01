@@ -36,6 +36,7 @@ _quarto:
       ensureTypstFileRegexMatches:
         - - 'Code \\"examples\\" #1'
           - 'Videos'
+          - 'typst-extras-list-of\(\(\(kind: "quarto-float-lst"'
           - 'page-break: true'
 ---
 

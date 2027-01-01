@@ -18,6 +18,8 @@ _quarto:
           printf '%s' "$text" | grep -qE 'Body text.*Appendix A.*Appendix detail.*S1 First supplement.*Sub-section' || { echo "wrong order"; exit 1; }
     typst:
       noErrors: default
+      ensureTypstFileRegexMatches:
+        - - '#typst-extras-part-start\("supplementary"'
 ---
 
 # First supplement {.supplementary}

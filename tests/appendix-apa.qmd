@@ -23,6 +23,9 @@ _quarto:
           done
     typst:
       noErrors: default
+      ensureTypstFileRegexMatches:
+        - - '#typst-extras-part-start\("appendix"'
+          - 'appendix-delimiter: ""'
 ---
 
 # Intro

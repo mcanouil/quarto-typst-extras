@@ -16,6 +16,8 @@ _quarto:
         check: pdftotext "$EXTENSION_TEST_OUTPUT" - | grep -q 'Liste des Figures'
     typst:
       noErrors: default
+      ensureTypstFileRegexMatches:
+        - - 'typst-extras-list-of\(.*Liste des Figures'
 ---
 
 ![Un carré bleu.](figure.svg){#fig-square fig-alt="Un carré bleu."}

@@ -19,6 +19,8 @@ _quarto:
           done
     typst:
       noErrors: default
+      ensureTypstFileRegexMatches:
+        - - '#typst-extras-part-start\("appendix"'
 ---
 
 ## Intro

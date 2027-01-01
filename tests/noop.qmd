@@ -10,7 +10,7 @@ _quarto:
     typst:
       noErrors: default
       ensureTypstFileRegexMatches:
-        - []
+        - ["x\\^2"]
         - ["typst-extras"]
 ---
 

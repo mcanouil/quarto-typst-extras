@@ -1,0 +1,34 @@
+---
+title: Supplementary prefix
+format:
+  typst:
+    keep-typ: true
+number-sections: true
+filters:
+  - typst-extras
+extensions:
+  typst-extras:
+    sections:
+      supplementary-prefix: X
+_quarto:
+  tests:
+    run:
+      extension-test:
+        check: |-
+          text="$(pdftotext "$EXTENSION_TEST_OUTPUT" - | tr '\n' ' ')"
+          for expected in 'X1 Supporting' 'Figure X1: Supporting square' 'See X1 and Figure X1'; do
+            printf '%s' "$text" | grep -qF "$expected" || { echo "missing: $expected"; exit 1; }
+          done
+    typst:
+      noErrors: default
+      ensureTypstFileRegexMatches:
+        - - 'supplementary-prefix: "X"'
+---
+
+# Body
+
+See @sec-supporting and @fig-supporting.
+
+# Supporting {#sec-supporting .supplementary}
+
+![Supporting square.](figure.svg){#fig-supporting fig-alt="A blue square."}

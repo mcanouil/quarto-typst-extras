@@ -14,8 +14,8 @@ _quarto:
     typst:
       noErrors: default
       ensureTypstFileRegexMatches:
-        - []
+        - ["Body text under a watermark\\."]
         - ["typst-extras"]
 ---
 
-Body text that stays as it is.
+Body text under a watermark.

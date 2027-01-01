@@ -20,6 +20,8 @@ _quarto:
           done
     typst:
       noErrors: default
+      ensureTypstFileRegexMatches:
+        - - '#let typst-extras-config = \(chapters: true'
 ---
 
 ## One

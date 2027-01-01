@@ -1,0 +1,24 @@
+---
+title: Watermark with a logo
+format:
+  typst:
+    keep-typ: true
+    logo: figure.svg
+filters:
+  - typst-extras
+extensions:
+  typst-extras:
+    watermark: DRAFT
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "q2 writes an empty Typst logo call for format.typst.logo, also without this extension"
+    typst:
+      noErrors: default
+      ensureTypstFileRegexMatches:
+        - - '#set page\(background:\s*align\(.*image\("figure\.svg"'
+          - 'foreground: typst-extras-watermark\('
+---
+
+Body text under a watermark.
