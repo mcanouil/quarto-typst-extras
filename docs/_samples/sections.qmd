@@ -31,7 +31,7 @@ See @tbl-values, @sec-extra and @tbl-extra.
 
 {{< pagebreak >}}
 
-# Extra results {.appendix #sec-extra}
+# Extra results {#sec-extra .appendix}
 
 | Name  | Value |
 |-------|-------|
